@@ -66,11 +66,11 @@ yesNoInput = do str <- getLine
                     (return out)
              where r :: String -> Maybe Bool
                    r s = case s of
-                              ('y':_)   -> Just True
-                              ('Y':_)   -> Just True
-                              ('n':_)   -> Just False
-                              ('N':_)   -> Just False
-                              otherwise -> Nothing                  
+                              ('y':_) -> Just True
+                              ('Y':_) -> Just True
+                              ('n':_) -> Just False
+                              ('N':_) -> Just False
+                              _       -> Nothing                  
 
 tryRead :: (Read a) => String -> Maybe a
 tryRead s = case reads s of
