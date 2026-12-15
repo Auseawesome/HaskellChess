@@ -1,4 +1,4 @@
-module ChessUtils(if', chessToCoord) where
+module ChessUtils(if', ifJust, chessToCoord) where
 import Vector
 import Board
 import Error
@@ -6,6 +6,10 @@ import Error
 if' :: Bool -> a -> a -> a
 if' True  x _ = x
 if' False _ x = x
+
+ifJust :: Maybe a -> (a -> b) -> b -> b
+ifJust (Just a) f _ = f a
+ifJust Nothing  _ b = b
 
 -- Converts a character to a file number, returning a string error if it isn't valid
 charToFile :: Char -> OrError Int
