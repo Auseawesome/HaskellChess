@@ -1,3 +1,5 @@
+{-# OPTIONS_GHC -Wno-orphans #-} -- Allow for adding show instance to Board
+
 module BoardDisplay() where
 import ChessUtils
 import Piece
