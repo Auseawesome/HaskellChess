@@ -67,7 +67,6 @@ headerLine b = h5
 displayBoard :: Board -> String
 displayBoard b = concat d8
                where ri = turn b == White          -- Current turn to use for board orientation
-                     rw b = if' ri (reverse b)  b  -- Function to reverse board if it is white's turn
                      bn = bufferLines $ disConf b  -- Number of buffer lines
                      bl = bufferLine            b  -- Buffer line of width according to config
                      bs = replicate bn bl          -- List of buffer lines equal to display config
@@ -77,7 +76,7 @@ displayBoard b = concat d8
                      ch = chunk 8 $ grid        b  -- Chunks the board into a list of rows
                      d1 = map di                ch -- Applies displayLine to each row to add padding and dividing vertical lines
                      d2 = numberRows            d1 -- Adds the row numbers
-                     d3 = rw                    d2 -- Flip board so white is at bottom on white's turn
+                     d3 = (reverse $? ri)       d2 -- Flip board so white is at bottom on white's turn
                      d4 = intersperse   dl      d3 -- Adds dividing horizontal lines to each row
                      d5 = interMultiple bs      d4 -- Adds buffer lines between each row and divider
                      d6 = surround      bs      d5 -- Adds extra buffer lines to the outsides
