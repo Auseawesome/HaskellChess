@@ -20,9 +20,11 @@ getSpacePadding b = replicate (padForBoard b) ' '
 -------------------------------
 
 intersperse :: a -> [a] -> [a]
+intersperse _ []     = []
 intersperse j (x:xs) = foldl (\a e -> a ++ [j, e]) [x] xs
 
 interMultiple :: [a] -> [a] -> [a]
+interMultiple _ []     = []
 interMultiple j (x:xs) = foldl (\a e -> a ++ j ++ [e]) [x] xs
 
 intercalate :: [a] -> [[a]] -> [a]
