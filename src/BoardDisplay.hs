@@ -47,8 +47,8 @@ bufferLine b = "  |" ++ (intercalate "|" $ replicate 8 $ replicate (2+(padForBoa
 displayLine :: Board -> [Tile] -> String
 displayLine b = intercalate "|" . map ((surround $ getSpacePadding b) . tileCode)
 
-numberRows :: Int -> [String] -> [String]
-numberRows i = zipWith (++) [(show i)++" |" | i <- [1..]]
+numberRows :: [String] -> [String]
+numberRows = zipWith (++) [(show i)++" |" | i <- [1..]]
 
 -- Generates the file headers for the board
 headerLine :: Board -> String
@@ -76,7 +76,7 @@ displayBoard b = concat d8
                      di = displayLine           b  -- Display a line with correct spacing
                      ch = chunk 8 $ grid        b  -- Chunks the board into a list of rows
                      d1 = map di                ch -- Applies displayLine to each row to add padding and dividing vertical lines
-                     d2 = numberRows 1          d1 -- Adds the row numbers
+                     d2 = numberRows            d1 -- Adds the row numbers
                      d3 = rw                    d2 -- Flip board so white is at bottom on white's turn
                      d4 = intersperse   dl      d3 -- Adds dividing horizontal lines to each row
                      d5 = interMultiple bs      d4 -- Adds buffer lines between each row and divider
