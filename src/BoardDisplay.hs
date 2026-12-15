@@ -4,6 +4,7 @@ import Piece
 import PieceDisplay
 import Board
 import DisplayConfig
+import Data.List (intercalate, intersperse)
 
 ----------------------------
 -- Display Config Helpers --
@@ -19,16 +20,9 @@ getSpacePadding b = replicate (padForBoard b) ' '
 -- List Manipulation Helpers --
 -------------------------------
 
-intersperse :: a -> [a] -> [a]
-intersperse _ []     = []
-intersperse j (x:xs) = foldl (\a e -> a ++ [j, e]) [x] xs
-
 interMultiple :: [a] -> [a] -> [a]
 interMultiple _ []     = []
 interMultiple j (x:xs) = foldl (\a e -> a ++ j ++ [e]) [x] xs
-
-intercalate :: [a] -> [[a]] -> [a]
-intercalate j xs = concat $ intersperse j xs
 
 surround :: [a] -> [a] -> [a]
 surround o i = o++i++o
