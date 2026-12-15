@@ -111,15 +111,18 @@ findAllInGrid f a (x:xs) | f x       = a : rest
 -- State Getters --
 -------------------
 
+-- Check whether the king of the specified player has moved yet
 hasKingMoved :: Board -> Color -> Bool
 hasKingMoved b c = boardColorData (kingMoved b) c
 
+-- Check if the rook on a given side has moved yet
 hasRookMoved :: Board -> Color -> Int -> Bool
 hasRookMoved b c x | x == 0    = d1
                    | x == 8    = d2
                    | otherwise = True
                    where (d1, d2) = boardColorData (rookMoved b) c
 
+-- Check if the last move was the pawn in a given file jumping forward two spaces
 hasPawnDoubled :: Board -> Color -> Coord -> Bool
 hasPawnDoubled b c p = boardColorData (pawnDoubled b) c == Just (xPos p)
 
@@ -127,13 +130,17 @@ hasPawnDoubled b c p = boardColorData (pawnDoubled b) c == Just (xPos p)
 -- State Setters --
 -------------------
 
+-- Switch the color of the current player
 nextTurn :: Board -> Board
 nextTurn b = b {turn = switchColor $ turn b}
 
+-- Flag the given player's king as having moved
 flagKingMoved :: Color -> Board -> Board
 flagKingMoved White b = b {kingMoved = (True, hasKingMoved b Black)}
 flagKingMoved Black b = b {kingMoved = (hasKingMoved b White, True)}
 
+-- Flag the given player's rook as having moved
+-- Does nothing if the rook hasn't moved out of it's initial file
 flagRookMoved :: Color -> Int -> Board -> Board
 flagRookMoved c x b | c == White = b {rookMoved = (wf', bf)}
                     | c == Black = b {rookMoved = (bf, wf')}
@@ -142,10 +149,12 @@ flagRookMoved c x b | c == White = b {rookMoved = (wf', bf)}
                           wf'      = getNewRookFlag wf x
                           bf'      = getNewRookFlag bf x
 
+-- Flag the given pawn as having just double moved
 flagPawnDoubled :: Color -> Int -> Board -> Board
 flagPawnDoubled White x b = b {pawnDoubled = (Just x, Nothing)}
 flagPawnDoubled Black x b = b {pawnDoubled = (Nothing, Just x)}
 
+-- Clear the pawn double moving information, used when the last move was not a pawn double moving
 clearPawnDoubled :: Board -> Board
 clearPawnDoubled b =  b {pawnDoubled = (Nothing, Nothing)}
 
