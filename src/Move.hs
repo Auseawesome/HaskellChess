@@ -79,7 +79,7 @@ validBishopMoves b p = do vx <- [-1, 1]
                           emptyRaycastList b v (p + v)
 
 validKnightMoves :: MoveLister
-validKnightMoves b p = do ax <- [1 , 2]
+validKnightMoves _ p = do ax <- [1 , 2]
                           mx <- [-1, 1]
                           my <- [-1 ,1]
                           let vx = ax       * mx
