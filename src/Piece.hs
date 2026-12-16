@@ -9,6 +9,7 @@ module Piece(
     tileColor, tileColor',
     tileType, tileType'
 ) where
+import Data.Maybe (fromJust)
 
 data PieceType = Pawn | Bishop | Knight | Rook | Queen | King
     deriving (Show, Eq)
@@ -26,14 +27,14 @@ switchColor White = Black
 switchColor Black = White
 
 tileColor :: Tile -> Color
-tileColor (Just p) = color p
+tileColor t = color $ fromJust t
 
 tileColor' :: Tile -> Maybe Color
 tileColor' t = do p <- t
                   return $ color p
 
 tileType :: Tile -> PieceType
-tileType (Just p) = pieceType p
+tileType t = pieceType $ fromJust t
 
 tileType' :: Tile -> Maybe PieceType
 tileType' t = do p <- t
