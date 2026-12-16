@@ -210,9 +210,9 @@ spaceAttackedByKing :: Board -> Color -> Coord -> Bool
 spaceAttackedByKing b c p = any id checks
                           where checks = do dx <- [-1, 0, 1]
                                             dy <- [-1, 0, 1]
-                                            let dp = Vector dx dy
+                                            let p' = p + Vector dx dy
 
-                                            return $ (getTile b p == Just (Piece (switchColor c) King))
+                                            return $ (getTile b p' == Just (Piece (switchColor c) King))
 
 spaceAttackedByKnight :: Board -> Color -> Coord -> Bool
 spaceAttackedByKnight b c p = any knightPred $ validKnightMoves b p
