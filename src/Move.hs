@@ -51,13 +51,13 @@ validPawnSingle b p = if' (em) [p'] []
                           em = Nothing == getTile b p'                     
 
 validPawnDouble :: MoveLister
-validPawnDouble b p = if' (em && or) [p'] []
+validPawnDouble b p = if' (em && sr) [p'] []
                     where c  = colorAt b p
                           dp = Vector 0 (getPawnDir c * 2)
                           p' = p + dp
                           em = Nothing == getTile b p'
                           y  = yPos p
-                          or = y == 1 || y == 6             
+                          sr = y == 1 || y == 6             
 
 validPawnTakes :: MoveLister
 validPawnTakes b p = do dx <- [-1, 1]
