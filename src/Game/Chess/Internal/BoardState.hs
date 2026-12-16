@@ -28,3 +28,9 @@ flagPawnDoubled = raiseAction .* Board.flagPawnDoubled
 
 clearPawnDoubled :: State Board.Board ()
 clearPawnDoubled = raiseAction Board.clearPawnDoubled
+
+setTile :: Board.Coord -> Tile -> State Board.Board ()
+setTile = raiseAction .* Board.setTile
+
+movePiece :: Board.Coord -> Board.Coord -> State Board.Board ()
+movePiece = raiseAction .* Board.movePiece
