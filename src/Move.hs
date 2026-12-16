@@ -114,11 +114,11 @@ validNormalKingMoves :: MoveLister
 validNormalKingMoves b p = do dx <- [-1, 0, 1]
                               dy <- [-1, 0, 1]
 
-                              true <- return ((dx + dy) == 0)
+                              True <- return ((dx + dy) == 0)
 
                               let c  = colorAt b p
                               let p2 = p + Vector dx dy
-                              false <- return $ isSpaceAttacked b c p2
+                              False <- return $ isSpaceAttacked b c p2
 
                               return p2
 
