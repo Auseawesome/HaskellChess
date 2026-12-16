@@ -48,7 +48,7 @@ displayLine :: Board -> [Tile] -> String
 displayLine b = intercalate "|" . map ((surround $ getSpacePadding b) . tileCode)
 
 numberRows :: [String] -> [String]
-numberRows = zipWith (++) [(show i)++" |" | i <- [1..]]
+numberRows = zipWith (++) [shows (i :: Int) " |" | i <- [1..]]
 
 -- Generates the file headers for the board
 headerLine :: Board -> String
