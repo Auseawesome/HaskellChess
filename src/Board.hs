@@ -108,7 +108,7 @@ findInGrid f a (x:xs) | f x       = Just a
 -- Use a tile predicate to find the indexs of all matching tiles in the board grid
 -- See 'findAllInBoard' for getting coordinates
 findAllInGrid :: (Tile -> Bool) -> Int -> [Tile] -> [Int]
-findAllInGrid _ a []     = []
+findAllInGrid _ _ []     = []
 findAllInGrid f a (x:xs) | f x       = a : rest
                          | otherwise =     rest
                          where rest = findAllInGrid f (a+1) xs
