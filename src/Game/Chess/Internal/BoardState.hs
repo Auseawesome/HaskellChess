@@ -22,3 +22,9 @@ flagKingMoved = raiseAction . Board.flagKingMoved
 
 flagRookMoved :: Color -> Int -> State Board.Board ()
 flagRookMoved = raiseAction .* Board.flagRookMoved
+
+flagPawnDoubled :: Color -> Int -> State Board.Board ()
+flagPawnDoubled = raiseAction .* Board.flagPawnDoubled
+
+clearPawnDoubled :: State Board.Board ()
+clearPawnDoubled = raiseAction Board.clearPawnDoubled
