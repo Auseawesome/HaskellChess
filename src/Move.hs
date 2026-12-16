@@ -192,11 +192,11 @@ castle :: Color -> Coord -> Coord -> Board -> Board
 castle c p1 p2 b = movePiece rookOrigin rookPos $
                    movePiece p1         p2      $
                    flagRookMoved c rookSide     b
-                 where Vector dx dy = p2 - p1
-                       x            = xPos p2
-                       rookSide     = if' (dx < 0) 0 8
-                       rookOrigin   = p1 {xPos = rookSide}
-                       rookPos      = p1 {xPos = x - signum dx}
+                 where Vector dx _ = p2 - p1
+                       x           = xPos p2
+                       rookSide    = if' (dx < 0) 0 8
+                       rookOrigin  = p1 {xPos = rookSide}
+                       rookPos     = p1 {xPos = x - signum dx}
 
 spaceAttackedByPawn :: Board -> Color -> Coord -> Bool
 spaceAttackedByPawn b c p = any id checks
