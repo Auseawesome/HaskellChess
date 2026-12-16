@@ -103,12 +103,12 @@ isValidCastle b p1 p2 | dy /= 0                   = False
                       | hasRookMoved b c rookSide = False
                       | not empty                 = False
                       | otherwise                 = Just (Piece c Rook) == (getTile b rookPos)
-                      where Vector dx dy     = p2 - p1
-                            Just (Piece c _) = getTile b p1
-                            rookSide         = if' (dx < 0) 0 8
-                            rookPos          = p1 {xPos = rookSide}
-                            v                = Vector (signum dx) 0
-                            empty            = emptyRaycast b v (p1 + v) rookPos
+                      where Vector dx dy = p2 - p1
+                            c            = colorAt b p1
+                            rookSide     = if' (dx < 0) 0 8
+                            rookPos      = p1 {xPos = rookSide}
+                            v            = Vector (signum dx) 0
+                            empty        = emptyRaycast b v (p1 + v) rookPos
 
 validNormalKingMoves :: MoveLister
 validNormalKingMoves b p = do dx <- [-1, 0, 1]
