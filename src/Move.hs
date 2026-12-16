@@ -10,7 +10,7 @@ module Move(
 ) where
 import ChessUtils
 import Piece
-import Vector
+import Data.Vector2
 import Board
 
 type MovePredicate = Board -> Coord -> Coord -> Bool
@@ -35,7 +35,7 @@ emptyRaycastPiece b v acc | not $ onBoard acc   = Nothing
 isValidEnPassant :: Board -> Color -> Coord -> Coord -> Bool
 isValidEnPassant b c p1 p2 | not (hasPawnDoubled b op p2) = False
                            | not (isEmpty b p2)           = False
-                           | otherwise                    = isOpposing b c $ Vector x2 y1
+                           | otherwise                    = isOpposing b c $ Vector2 x2 y1
                            where y1 = yPos p1
                                  x2 = xPos p2
                                  op = switchColor c
@@ -46,14 +46,14 @@ getPawnDir c = if' (c == White) 1 (-1)
 validPawnSingle :: MoveLister
 validPawnSingle b p = if' (em) [p'] []
                     where c  = colorAt b p
-                          dp = Vector 0 (getPawnDir c)
+                          dp = Vector2 0 (getPawnDir c)
                           p' = p + dp
                           em = Nothing == getTile b p'                     
 
 validPawnDouble :: MoveLister
 validPawnDouble b p = if' (em && sr) [p'] []
                     where c  = colorAt b p
-                          dp = Vector 0 (getPawnDir c * 2)
+                          dp = Vector2 0 (getPawnDir c * 2)
                           p' = p + dp
                           em = Nothing == getTile b p'
                           y  = yPos p
@@ -62,7 +62,7 @@ validPawnDouble b p = if' (em && sr) [p'] []
 validPawnTakes :: MoveLister
 validPawnTakes b p = do dx <- [-1, 1]
                         let c  = colorAt b p
-                        let dp = Vector dx (getPawnDir c)
+                        let dp = Vector2 dx (getPawnDir c)
                         let p' = p + dp
 
                         True <- return (Nothing /= getTile b p' || isValidEnPassant b c p p')
@@ -75,7 +75,7 @@ validPawnMoves b p = validPawnSingle b p ++ validPawnDouble b p ++ validPawnTake
 validBishopMoves :: MoveLister
 validBishopMoves b p = do vx <- [-1, 1]
                           vy <- [-1, 1]
-                          let v = Vector vx vy
+                          let v = Vector2 vx vy
                           emptyRaycastList b v (p + v)
 
 validKnightMoves :: MoveLister
@@ -85,11 +85,11 @@ validKnightMoves _ p = do ax <- [1 , 2]
                           let vx = ax       * mx
                           let vy = (3 - ax) * my
 
-                          return $ p + Vector vx vy
+                          return $ p + Vector2 vx vy
 
 validRookMoves :: MoveLister
 validRookMoves b p = do s <- [-1, 1]
-                        v <- [Vector 0 s, Vector s 0]
+                        v <- [Vector2 0 s, Vector2 s 0]
                         emptyRaycastList b v (p + v)
 
 validQueenMoves :: MoveLister
@@ -103,12 +103,12 @@ isValidCastle b p1 p2 | dy /= 0                   = False
                       | hasRookMoved b c rookSide = False
                       | not empty                 = False
                       | otherwise                 = Just (Piece c Rook) == (getTile b rookPos)
-                      where Vector dx dy = p2 - p1
-                            c            = colorAt b p1
-                            rookSide     = if' (dx < 0) 0 8
-                            rookPos      = p1 {xPos = rookSide}
-                            v            = Vector (signum dx) 0
-                            empty        = emptyRaycast b v (p1 + v) rookPos
+                      where Vector2 dx dy = p2 - p1
+                            c             = colorAt b p1
+                            rookSide      = if' (dx < 0) 0 8
+                            rookPos       = p1 {xPos = rookSide}
+                            v             = Vector2 (signum dx) 0
+                            empty         = emptyRaycast b v (p1 + v) rookPos
 
 validNormalKingMoves :: MoveLister
 validNormalKingMoves b p = do dx <- [-1, 0, 1]
@@ -117,7 +117,7 @@ validNormalKingMoves b p = do dx <- [-1, 0, 1]
                               True <- return ((dx + dy) == 0)
 
                               let c  = colorAt b p
-                              let p2 = p + Vector dx dy
+                              let p2 = p + Vector2 dx dy
                               False <- return $ isSpaceAttacked b c p2
 
                               return p2
@@ -186,23 +186,23 @@ enPassant :: Coord -> Coord -> Board -> Board
 enPassant p1 p2 b = setTile p1     Nothing        $
                     setTile p2     (getTile b p1) $
                     setTile pSpace Nothing        b
-                  where pSpace = Vector (xPos p2) (yPos p1)
+                  where pSpace = Vector2 (xPos p2) (yPos p1)
 
 castle :: Color -> Coord -> Coord -> Board -> Board
 castle c p1 p2 b = movePiece rookOrigin rookPos $
                    movePiece p1         p2      $
                    flagRookMoved c rookSide     b
-                 where Vector dx _ = p2 - p1
-                       x           = xPos p2
-                       rookSide    = if' (dx < 0) 0 8
-                       rookOrigin  = p1 {xPos = rookSide}
-                       rookPos     = p1 {xPos = x - signum dx}
+                 where Vector2 dx _ = p2 - p1
+                       x            = xPos p2
+                       rookSide     = if' (dx < 0) 0 8
+                       rookOrigin   = p1 {xPos = rookSide}
+                       rookPos      = p1 {xPos = x - signum dx}
 
 spaceAttackedByPawn :: Board -> Color -> Coord -> Bool
 spaceAttackedByPawn b c p = any id checks
                           where checks = do dx <- [-1, 1]
                                             let dy = getPawnDir c
-                                            let dp = Vector dx dy
+                                            let dp = Vector2 dx dy
 
                                             return $ (getTile b (p + dp) == Just (Piece (switchColor c) Pawn))
 
@@ -210,7 +210,7 @@ spaceAttackedByKing :: Board -> Color -> Coord -> Bool
 spaceAttackedByKing b c p = any id checks
                           where checks = do dx <- [-1, 0, 1]
                                             dy <- [-1, 0, 1]
-                                            let p' = p + Vector dx dy
+                                            let p' = p + Vector2 dx dy
 
                                             return $ (getTile b p' == Just (Piece (switchColor c) King))
 
@@ -221,7 +221,7 @@ spaceAttackedByKnight b c p = any knightPred $ validKnightMoves b p
 spaceAttackedStraight :: Board -> Color -> Coord -> Bool
 spaceAttackedStraight b c p = any id checks
                             where checks = do s <- [-1, 1]
-                                              v <- [Vector 0 s, Vector s 0]
+                                              v <- [Vector2 0 s, Vector2 s 0]
                                               return $ attackerPred $ emptyRaycastPiece b v (p + v)
                                   attackerPred :: Tile -> Bool
                                   attackerPred t | t == Nothing = False
@@ -236,7 +236,7 @@ spaceAttackedDiagonally :: Board -> Color -> Coord -> Bool
 spaceAttackedDiagonally b c p = any id checks
                               where checks = do vx <- [-1, 1]
                                                 vy <- [-1, 1]
-                                                let v = Vector vx vy
+                                                let v = Vector2 vx vy
                                                 return $ attackerPred $ emptyRaycastPiece b v (p + v)
                                     attackerPred :: Tile -> Bool
                                     attackerPred t | t == Nothing = False
@@ -285,15 +285,15 @@ moveCausesCheck b c p1 p2 | not straight && not diagonal = False -- If there isn
                           | straightThreat               = True  -- Threat from a rook
                           | diagonalThreat               = True  -- Threat from a bishop
                           | otherwise                    = False -- Not threatening piece (Knight, pawn etc.)
-                          where kp             = findKing b c
-                                Vector dkx dky = p1 - kp
-                                straight       = dkx == 0 || dky == 0
-                                diagonal       = abs dkx == abs dky
-                                kv             = Vector (signum dkx) (signum dky)
-                                mv             = Vector (signum dpx) (signum dpy)
-                                Vector dpx dpy = p2 - p1
-                                threatenPiece  = emptyRaycastPiece b kv (p1 + kv)
-                                threatenType   = tileType  threatenPiece
-                                threatenColor  = tileColor threatenPiece
-                                straightThreat = straight && threatenType == Rook
-                                diagonalThreat = diagonal && threatenType == Bishop
+                          where kp              = findKing b c
+                                Vector2 dkx dky = p1 - kp
+                                straight        = dkx == 0 || dky == 0
+                                diagonal        = abs dkx == abs dky
+                                kv              = Vector2 (signum dkx) (signum dky)
+                                mv              = Vector2 (signum dpx) (signum dpy)
+                                Vector2 dpx dpy = p2 - p1
+                                threatenPiece   = emptyRaycastPiece b kv (p1 + kv)
+                                threatenType    = tileType  threatenPiece
+                                threatenColor   = tileColor threatenPiece
+                                straightThreat  = straight && threatenType == Rook
+                                diagonalThreat  = diagonal && threatenType == Bishop

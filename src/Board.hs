@@ -22,7 +22,7 @@ module Board(
 import DisplayConfig
 import Data.Maybe ( fromJust )
 import Piece
-import Vector
+import Data.Vector2
 
 data Board = Board {
   grid        :: [Tile],
@@ -55,10 +55,10 @@ defaultPiece p = case y of
                       7 -> backRankPiece Black x
                       6 -> Just $ Piece Black Pawn
                       _ -> Nothing
-               where (Vector x y) = p
+               where (Vector2 x y) = p
 
 makeCoords :: [Coord]
-makeCoords = [Vector x y |  y <- [0..7], x <- [0..7]]
+makeCoords = [Vector2 x y |  y <- [0..7], x <- [0..7]]
 
 makeBoard :: BoardDC -> Board
 makeBoard dc = Board { grid        = map defaultPiece makeCoords
@@ -75,7 +75,7 @@ makeBoard dc = Board { grid        = map defaultPiece makeCoords
 
 -- Creates an index into the board grid from a coordinate pair
 index :: Coord -> Int
-index (Vector x y) = x + y * 8
+index (Vector2 x y) = x + y * 8
 
 -- Checks whether a coordinate is on the board before generating an index
 validIndex :: Coord -> Maybe Int
@@ -84,7 +84,7 @@ validIndex p | not $ onBoard p = Nothing
 
 -- Gets a coordinate from an index, inverse of 'index'
 indexToCoord :: Int -> Coord
-indexToCoord i = Vector (mod i 8) (div i 8)
+indexToCoord i = Vector2 (mod i 8) (div i 8)
 
 -- Board state data is stored in pairs, get the state corresponding to the correct side
 boardColorData :: (a, a) -> Color -> a

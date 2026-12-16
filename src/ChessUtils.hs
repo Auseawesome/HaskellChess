@@ -1,7 +1,7 @@
 module ChessUtils(($?), if', ifJust, chessToCoord) where
 import Board
 import Data.Error
-import Vector
+import Data.Vector2
 
 if' :: Bool -> a -> a -> a
 if' True  x _ = x
@@ -46,7 +46,7 @@ chessToCoord ""       = errLn "An empty string is not a valid coordinate."
 chessToCoord (x:y:"") = do x' <- charToFile x
                            y' <- charToRank y
 
-                           let p = Vector x' y'
+                           let p = Vector2 x' y'
 
                            if' (onBoard p)
                                (noErr p)
