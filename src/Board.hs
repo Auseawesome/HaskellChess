@@ -19,9 +19,10 @@ module Board(
 
   setTile, movePiece
 ) where
+import DisplayConfig
+import Data.Maybe ( fromJust )
 import Piece
 import Vector
-import DisplayConfig
 
 data Board = Board {
   grid        :: [Tile],
@@ -191,7 +192,7 @@ findAllInBoard f b = do map indexToCoord $ findAllInGrid f 0 $ grid b
 
 findKing :: Board -> Color -> Coord
 findKing b c = p
-             where Just p = findInBoard (== Just (Piece c King)) b -- Assumes king must be present, should always be safe
+             where p = fromJust $ findInBoard (== Just (Piece c King)) b -- Assumes king must be present, should always be safe
 
 colorAt :: Board -> Coord -> Color
 colorAt b = tileColor . getTile b
