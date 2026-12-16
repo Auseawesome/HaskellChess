@@ -5,6 +5,7 @@ module Game.Chess.Internal.BoardState(
 import Control.Monad.State.Lazy
 import Game.Chess.Internal.DisplayConfig
 import qualified Game.Chess.Internal.Board as Board
+import Game.Chess.Internal.Piece 
 
 withEmptyReturn :: a  -> ((), a)
 withEmptyReturn = (,) ()
@@ -14,3 +15,6 @@ raiseAction = state . (withEmptyReturn . )
 
 nextTurn :: State Board.Board ()
 nextTurn = raiseAction Board.nextTurn
+
+flagKingMoved :: Color -> State Board.Board ()
+flagKingMoved = raiseAction . Board.flagKingMoved
