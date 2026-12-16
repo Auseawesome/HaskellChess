@@ -217,8 +217,8 @@ typeAt' b = tileType' . getTile b
 
 setTile :: Coord -> Tile -> Board -> Board
 setTile p t b | not $ onBoard p = b
-              | otherwise       = b {grid = (x ++ (t : ys))}
-              where (x,_:ys) = splitAt (index p) (grid b)
+              | otherwise       = b {grid = (x ++ (t : drop 1 ys))}
+              where (x, ys) = splitAt (index p) (grid b)
 
 movePiece :: Coord -> Coord -> Board -> Board
 movePiece p1 p2 b = setTile p1 Nothing $ setTile p2 (getTile b p1) b
