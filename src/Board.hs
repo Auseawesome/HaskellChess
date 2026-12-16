@@ -61,8 +61,13 @@ makeCoords :: [Coord]
 makeCoords = [Vector x y |  y <- [0..7], x <- [0..7]]
 
 makeBoard :: BoardDC -> Board
-makeBoard = Board grid White (False, False) ((False, False), (False, False)) (Nothing, Nothing)
-            where grid     = map defaultPiece makeCoords
+makeBoard dc = Board { grid        = map defaultPiece makeCoords
+                     , turn        = White
+                     , kingMoved   = (False, False)
+                     , rookMoved   = ((False, False), (False, False))
+                     , pawnDoubled = (Nothing, Nothing)
+                     , disConf     = dc
+                     }
 
 ---------------------
 -- Private Helpers --
