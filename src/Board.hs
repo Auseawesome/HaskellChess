@@ -144,7 +144,7 @@ flagKingMoved Black b = b {kingMoved = (hasKingMoved b White, True)}
 -- Does nothing if the rook hasn't moved out of it's initial file
 flagRookMoved :: Color -> Int -> Board -> Board
 flagRookMoved c x b | c == White = b {rookMoved = (wf', bf)}
-                    | c == Black = b {rookMoved = (bf, wf')}
+                    | c == Black = b {rookMoved = (wf, bf')}
                     | otherwise  = b
                     where (wf, bf) = rookMoved b
                           wf'      = getNewRookFlag wf x
