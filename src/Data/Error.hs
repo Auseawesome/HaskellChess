@@ -1,4 +1,4 @@
-module Error(OrError, retryOrReturn, isErr, errLn, noErr) where
+module Data.Error(OrError, retryOrReturn, isErr, errLn, noErr) where
 
 type OrError = Either String
 

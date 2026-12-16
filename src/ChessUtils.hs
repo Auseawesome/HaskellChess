@@ -1,7 +1,7 @@
 module ChessUtils(($?), if', ifJust, chessToCoord) where
-import Vector
 import Board
-import Error
+import Data.Error
+import Vector
 
 if' :: Bool -> a -> a -> a
 if' True  x _ = x
