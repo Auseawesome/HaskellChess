@@ -3,6 +3,7 @@ module Game.Chess.Internal.BoardState(
 ) where
 
 import Control.Monad.State.Lazy
+import Control.Composition
 import Game.Chess.Internal.DisplayConfig
 import qualified Game.Chess.Internal.Board as Board
 import Game.Chess.Internal.Piece 
@@ -18,3 +19,6 @@ nextTurn = raiseAction Board.nextTurn
 
 flagKingMoved :: Color -> State Board.Board ()
 flagKingMoved = raiseAction . Board.flagKingMoved
+
+flagRookMoved :: Color -> Int -> State Board.Board ()
+flagRookMoved = raiseAction .* Board.flagRookMoved
