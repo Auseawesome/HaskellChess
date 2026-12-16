@@ -65,7 +65,7 @@ validPawnTakes b p = do dx <- [-1, 1]
                         let dp = Vector dx (getPawnDir c)
                         let p' = p + dp
 
-                        true <- return (Nothing /= getTile b p' || isValidEnPassant b c p p')
+                        True <- return (Nothing /= getTile b p' || isValidEnPassant b c p p')
 
                         return p'
 
