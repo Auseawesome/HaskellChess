@@ -1,4 +1,4 @@
-module Board(
+module Game.Chess.Internal.Board(
   Board(grid, turn, disConf),
   Coord,
 
@@ -19,10 +19,10 @@ module Board(
 
   setTile, movePiece
 ) where
-import DisplayConfig
 import Data.Maybe ( fromJust )
-import Piece
 import Data.Vector2
+import Game.Chess.Internal.DisplayConfig
+import Game.Chess.Internal.Piece
 
 data Board = Board {
   grid        :: [Tile],

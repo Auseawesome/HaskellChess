@@ -18,8 +18,16 @@ common warnings
 
 library
     import:           warnings
-    exposed-modules:  Game.Chess, Data.Error, Data.Vector2
-    other-modules:    Board, BoardDisplay, ChessUtils, DisplayConfig, Move, Piece, PieceDisplay
+    exposed-modules:  Game.Chess,
+                      Data.Error,
+                      Data.Vector2
+    other-modules:    Game.Chess.Internal.Board,
+                      Game.Chess.Internal.BoardDisplay,
+                      Game.Chess.Internal.ChessUtils,
+                      Game.Chess.Internal.DisplayConfig,
+                      Game.Chess.Internal.Move,
+                      Game.Chess.Internal.Piece,
+                      Game.Chess.Internal.PieceDisplay
     -- other-extensions:
     build-depends:    base ^>=4.20.1.0
     hs-source-dirs:   src

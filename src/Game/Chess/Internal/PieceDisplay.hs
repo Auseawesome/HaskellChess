@@ -1,5 +1,9 @@
-module PieceDisplay(pieceName, tileName, colorCode, typeCode, pieceCode, tileCode) where
-import Piece
+module Game.Chess.Internal.PieceDisplay(
+    pieceName, tileName,
+    colorCode, typeCode,
+    pieceCode, tileCode
+) where
+import Game.Chess.Internal.Piece
 
 pieceName :: Piece -> String
 pieceName (Piece c t) = show c ++ ' ' : show t

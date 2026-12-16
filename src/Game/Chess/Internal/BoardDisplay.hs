@@ -1,11 +1,11 @@
 {-# OPTIONS_GHC -Wno-orphans #-} -- Allow for adding show instance to Board
 
-module BoardDisplay() where
-import ChessUtils
-import Piece
-import PieceDisplay
-import Board
-import DisplayConfig
+module Game.Chess.Internal.BoardDisplay() where
+import Game.Chess.Internal.Board
+import Game.Chess.Internal.ChessUtils
+import Game.Chess.Internal.DisplayConfig
+import Game.Chess.Internal.Piece
+import Game.Chess.Internal.PieceDisplay
 import Data.List (intercalate, intersperse)
 
 ----------------------------

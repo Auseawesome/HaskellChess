@@ -1,4 +1,4 @@
-module Move(
+module Game.Chess.Internal.Move(
       validMoves, makeMove,
 
       isSpaceAttacked,
@@ -8,10 +8,10 @@ module Move(
 
       moveCausesCheck
 ) where
-import ChessUtils
-import Piece
+import Game.Chess.Internal.ChessUtils
+import Game.Chess.Internal.Piece
 import Data.Vector2
-import Board
+import Game.Chess.Internal.Board
 
 type MovePredicate = Board -> Coord -> Coord -> Bool
 

@@ -1,4 +1,4 @@
-module DisplayConfig(
+module Game.Chess.Internal.DisplayConfig(
     BoardDC(BoardDC, piecePadding, bufferLines),
 
     defaultDC, compactDC, slimDC, wideDC,

@@ -1,4 +1,4 @@
-module Piece(
+module Game.Chess.Internal.Piece(
     PieceType(Pawn, Bishop, Knight, Rook, Queen, King),
     Color(White, Black),
     Piece(Piece),
