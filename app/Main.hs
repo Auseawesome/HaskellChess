@@ -1,10 +1,6 @@
 module Main(main) where
-import Board ( Coord, colorAt, getTile, makeBoard, nextTurn, Board(turn) )
-import BoardDisplay () -- BoardDisplay contains Show instance for Board
-import ChessUtils ( chessToCoord, if', ifJust )
+import Game.Chess
 import Data.Error ( retryOrReturn )
-import DisplayConfig ( BoardDC(..), defaultDC, selectDC )
-import Move ( anyMovesLeft, currentlyInCheck, makeMove, validMoves )
 
 inputCoord :: String -> IO Coord
 inputCoord msg = do
