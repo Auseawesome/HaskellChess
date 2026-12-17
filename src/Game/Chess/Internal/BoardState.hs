@@ -7,22 +7,24 @@ import Control.Composition
 import Control.Functor.HT (for)
 import Data.Tuple.HT
 import Game.Chess.Internal.DisplayConfig
-import qualified Game.Chess.Internal.Board as Board
+import qualified Game.Chess.Internal.Board as Bd
 import Game.Chess.Internal.Piece 
 
 -------------------
 -- State Helpers --
 -------------------
 
-type BoardState = State Board.Board
+type Board = Bd.Board
+type Coord = Bd.Coord
+type BoardState = State Board
 
 withEmptyReturn :: a  -> ((), a)
 withEmptyReturn = (,) ()
 
-raiseAction :: (Board.Board -> Board.Board) -> BoardState ()
+raiseAction :: (Board -> Board) -> BoardState ()
 raiseAction = state . (withEmptyReturn . )
 
-raiseFunction :: (Board.Board -> a) -> BoardState a
+raiseFunction :: (Board -> a) -> BoardState a
 raiseFunction = state . (dup .@ mapFst)
 
 extractParam :: Functor f => f (a -> b) -> a -> f b
@@ -33,65 +35,65 @@ extractParam = (&) .@ for
 -------------
 
 nextTurn :: BoardState ()
-nextTurn = raiseAction Board.nextTurn
+nextTurn = raiseAction Bd.nextTurn
 
 flagKingMoved :: Color -> BoardState ()
-flagKingMoved = raiseAction . Board.flagKingMoved
+flagKingMoved = raiseAction . Bd.flagKingMoved
 
 flagRookMoved :: Color -> Int -> BoardState ()
-flagRookMoved = raiseAction .* Board.flagRookMoved
+flagRookMoved = raiseAction .* Bd.flagRookMoved
 
 flagPawnDoubled :: Color -> Int -> BoardState ()
-flagPawnDoubled = raiseAction .* Board.flagPawnDoubled
+flagPawnDoubled = raiseAction .* Bd.flagPawnDoubled
 
 clearPawnDoubled :: BoardState ()
-clearPawnDoubled = raiseAction Board.clearPawnDoubled
+clearPawnDoubled = raiseAction Bd.clearPawnDoubled
 
-setTile :: Board.Coord -> Tile -> BoardState ()
-setTile = raiseAction .* Board.setTile
+setTile :: Coord -> Tile -> BoardState ()
+setTile = raiseAction .* Bd.setTile
 
-movePiece :: Board.Coord -> Board.Coord -> BoardState ()
-movePiece = raiseAction .* Board.movePiece
+movePiece :: Coord -> Coord -> BoardState ()
+movePiece = raiseAction .* Bd.movePiece
 
 ---------------
 -- Functions --
 ---------------
 
-getBoard :: BoardState Board.Board
+getBoard :: BoardState Board
 getBoard = raiseFunction id
 
-getTile :: Board.Coord -> BoardState Tile
-getTile = extractParam $ raiseFunction Board.getTile
+getTile :: Coord -> BoardState Tile
+getTile = extractParam $ raiseFunction Bd.getTile
 
-isEmpty :: Board.Coord -> BoardState Bool
-isEmpty = extractParam $ raiseFunction Board.isEmpty
+isEmpty :: Coord -> BoardState Bool
+isEmpty = extractParam $ raiseFunction Bd.isEmpty
 
-isAlly :: Color -> Board.Coord -> BoardState Bool
-isAlly = extractParam . (extractParam $ raiseFunction Board.isAlly)
+isAlly :: Color -> Coord -> BoardState Bool
+isAlly = extractParam . (extractParam $ raiseFunction Bd.isAlly)
 
-isOpposing :: Color -> Board.Coord -> BoardState Bool
-isOpposing = extractParam . (extractParam $ raiseFunction Board.isOpposing)
+isOpposing :: Color -> Coord -> BoardState Bool
+isOpposing = extractParam . (extractParam $ raiseFunction Bd.isOpposing)
 
-findInBoard :: (Tile -> Bool) -> BoardState (Maybe Board.Coord)
-findInBoard = raiseFunction . Board.findInBoard
+findInBoard :: (Tile -> Bool) -> BoardState (Maybe Coord)
+findInBoard = raiseFunction . Bd.findInBoard
 
-findAllInBoard :: (Tile -> Bool) -> BoardState [Board.Coord]
-findAllInBoard = raiseFunction . Board.findAllInBoard
+findAllInBoard :: (Tile -> Bool) -> BoardState [Coord]
+findAllInBoard = raiseFunction . Bd.findAllInBoard
 
-findKing :: Color -> BoardState Board.Coord
-findKing = extractParam $ raiseFunction Board.findKing
+findKing :: Color -> BoardState Coord
+findKing = extractParam $ raiseFunction Bd.findKing
 
-colorAt :: Board.Coord -> BoardState (Maybe Color)
-colorAt = extractParam $ raiseFunction Board.colorAt'
+colorAt :: Coord -> BoardState (Maybe Color)
+colorAt = extractParam $ raiseFunction Bd.colorAt'
 
-typeAt :: Board.Coord -> BoardState (Maybe PieceType)
-typeAt = extractParam $ raiseFunction Board.typeAt'
+typeAt :: Coord -> BoardState (Maybe PieceType)
+typeAt = extractParam $ raiseFunction Bd.typeAt'
 
 hasKingMoved :: Color -> BoardState (Bool)
-hasKingMoved = extractParam $ raiseFunction Board.hasKingMoved
+hasKingMoved = extractParam $ raiseFunction Bd.hasKingMoved
 
 hasRookMoved :: Color -> Int -> BoardState (Bool)
-hasRookMoved = extractParam . (extractParam $ raiseFunction Board.hasRookMoved)
+hasRookMoved = extractParam . (extractParam $ raiseFunction Bd.hasRookMoved)
 
-hasPawnDoubled :: Color -> Board.Coord -> BoardState (Bool)
-hasPawnDoubled = extractParam . (extractParam $ raiseFunction Board.hasPawnDoubled)
+hasPawnDoubled :: Color -> Coord -> BoardState (Bool)
+hasPawnDoubled = extractParam . (extractParam $ raiseFunction Bd.hasPawnDoubled)
