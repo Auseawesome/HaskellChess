@@ -55,6 +55,9 @@ movePiece = raiseAction .* Board.movePiece
 -- Functions --
 ---------------
 
+getBoard :: State Board.Board Board.Board
+getBoard = raiseFunction id
+
 getTile :: Board.Coord -> State Board.Board Tile
 getTile = extractParam $ raiseFunction Board.getTile
 
