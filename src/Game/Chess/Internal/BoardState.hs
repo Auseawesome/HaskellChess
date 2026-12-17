@@ -4,6 +4,7 @@ module Game.Chess.Internal.BoardState(
 
 import Control.Monad.State.Lazy
 import Control.Composition
+import Data.Tuple (swap)
 import Game.Chess.Internal.DisplayConfig
 import qualified Game.Chess.Internal.Board as Board
 import Game.Chess.Internal.Piece 
@@ -13,6 +14,9 @@ withEmptyReturn = (,) ()
 
 raiseAction :: (Board.Board -> Board.Board) -> State Board.Board ()
 raiseAction = state . (withEmptyReturn . )
+
+raiseFunction :: (Board.Board -> a) -> State Board.Board a
+raiseFunction = state . flip (swap .* (<&>) . dup)
 
 nextTurn :: State Board.Board ()
 nextTurn = raiseAction Board.nextTurn
