@@ -56,14 +56,14 @@ movePiece = raiseAction .* Board.movePiece
 ---------------
 
 getTile :: Board.Coord -> State Board.Board Tile
-getTile = raiseFunction . flip Board.getTile
+getTile = extractParam $ raiseFunction Board.getTile
 
 isEmpty :: Board.Coord -> State Board.Board Bool
-isEmpty = raiseFunction . flip Board.isEmpty
+isEmpty = extractParam $ raiseFunction Board.isEmpty
 
 isAlly :: Color -> Board.Coord -> State Board.Board Bool
-isAlly = extractParam . raiseFunction . flip Board.isAlly
+isAlly = extractParam . (extractParam $ raiseFunction Board.isAlly)
 
 isOpposing :: Color -> Board.Coord -> State Board.Board Bool
-isOpposing = extractParam . raiseFunction . flip Board.isOpposing
+isOpposing = extractParam . (extractParam $ raiseFunction Board.isOpposing)
 
