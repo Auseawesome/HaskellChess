@@ -23,6 +23,8 @@ import Data.Maybe ( fromJust )
 import Data.Vector2
 import Game.Chess.Internal.DisplayConfig
 import Game.Chess.Internal.Piece
+import Data.List
+import Control.Monad
 
 data Board = Board {
   grid        :: [Tile],
@@ -173,7 +175,7 @@ onBoard = inBounds (pure 0) (pure 8)
 
 getTile :: Board -> Coord -> Tile
 getTile b p = do p' <- validIndex p
-                 grid b !! p'
+                 join $ grid b !? p'
 
 isEmpty :: Board -> Coord -> Bool
 isEmpty b p = getTile b p == Nothing
