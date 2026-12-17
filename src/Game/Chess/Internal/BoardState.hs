@@ -62,6 +62,9 @@ movePiece = raiseAction .* Bd.movePiece
 getBoard :: BoardState Board
 getBoard = raiseFunction id
 
+getTurn :: BoardState Color
+getTurn = raiseFunction Bd.turn
+
 getTile :: Coord -> BoardState Tile
 getTile = extractParam $ raiseFunction Bd.getTile
 
