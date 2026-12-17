@@ -1,11 +1,13 @@
 module Game.Chess(
     Coord,
-    Board(turn),
+    Board,
     BoardDC(..),
 
     if', ifJust,
 
-    makeBoard, nextTurn,
+    boardDo, getBoard,
+    makeBoard, nextTurn, getTurn,
+    isAlly,
     colorAt, getTile,
 
     chessToCoord,
@@ -16,7 +18,8 @@ module Game.Chess(
     makeMove, validMoves
 ) where
 
-import Game.Chess.Internal.Board ( Coord, colorAt, getTile, makeBoard, nextTurn, Board(turn) )
+import Game.Chess.Internal.Board ( Board, Coord, makeBoard )
+import Game.Chess.Internal.BoardState ( colorAt, getTile, getTurn, nextTurn, boardDo, getBoard, isAlly )
 import Game.Chess.Internal.BoardDisplay () -- BoardDisplay contains Show instance for Board
 import Game.Chess.Internal.ChessUtils ( chessToCoord, if', ifJust )
 import Game.Chess.Internal.DisplayConfig ( BoardDC(..), defaultDC, selectDC )

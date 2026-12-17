@@ -23,8 +23,8 @@ printInputError pe vc = do let nm = not pe && vc -- It has errored, if not eithe
 inputFirstCoord :: Board -> IO (Coord, [Coord])
 inputFirstCoord b = do p <- inputCoord "Input the position of the piece you want to move (eg. d2): "
                        
-                       let pe = getTile b p == Nothing
-                       let vc = colorAt b p == turn b
+                       let pe = boardDo (getTile p) b == Nothing
+                       let vc = boardDo (do t <- getTurn; isAlly t p) b
                        let posMoves   = validMoves b p
 
                        if' (posMoves /= [] && not pe && vc)
@@ -39,7 +39,7 @@ inputSecondCoord cs = do p <- inputCoord "Input the space to move it to (eg. d4)
                              (putStrLn "That move is invalid, please try another one!" >> inputSecondCoord cs)
 
 moveLoop :: Board -> IO()
-moveLoop b = do let c = turn b
+moveLoop b = do let c = boardDo (getTurn) b
                 let inCheck   = currentlyInCheck b
                 let movesLeft = anyMovesLeft c   b
 
@@ -51,7 +51,7 @@ moveLoop b = do let c = turn b
 
                         (p1, pm) <- inputFirstCoord  b
                         p2       <- inputSecondCoord pm
-                        moveLoop $ nextTurn $ makeMove c p1 p2 b
+                        moveLoop $ boardDo (nextTurn >> getBoard) $ makeMove c p1 p2 b
 
 yesNoInput :: IO Bool
 yesNoInput = do str <- getLine

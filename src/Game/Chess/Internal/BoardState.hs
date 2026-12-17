@@ -1,5 +1,7 @@
 module Game.Chess.Internal.BoardState(
-    nextTurn
+    nextTurn,
+    boardDo, getBoard,
+    colorAt, getTile, getTurn, isAlly
 ) where
 
 import Control.Monad.State.Lazy
@@ -29,6 +31,9 @@ raiseFunction = state . (dup .@ mapFst)
 
 extractParam :: Functor f => f (a -> b) -> a -> f b
 extractParam = (&) .@ for
+
+boardDo :: BoardState a -> Board -> a
+boardDo = evalState
 
 -------------
 -- Actions --
