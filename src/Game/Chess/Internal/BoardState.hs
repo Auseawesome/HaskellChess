@@ -51,3 +51,9 @@ movePiece = raiseAction .* Board.movePiece
 -- Functions --
 ---------------
 
+getTile :: Board.Coord -> State Board.Board Tile
+getTile = raiseFunction . flip Board.getTile
+
+isEmpty :: Board.Coord -> State Board.Board Bool
+isEmpty = raiseFunction . flip Board.isEmpty
+
