@@ -9,6 +9,10 @@ import Game.Chess.Internal.DisplayConfig
 import qualified Game.Chess.Internal.Board as Board
 import Game.Chess.Internal.Piece 
 
+-------------------
+-- State Helpers --
+-------------------
+
 withEmptyReturn :: a  -> ((), a)
 withEmptyReturn = (,) ()
 
@@ -17,6 +21,10 @@ raiseAction = state . (withEmptyReturn . )
 
 raiseFunction :: (Board.Board -> a) -> State Board.Board a
 raiseFunction = state . (dup .@ mapFst)
+
+-------------
+-- Actions --
+-------------
 
 nextTurn :: State Board.Board ()
 nextTurn = raiseAction Board.nextTurn
@@ -38,3 +46,8 @@ setTile = raiseAction .* Board.setTile
 
 movePiece :: Board.Coord -> Board.Coord -> State Board.Board ()
 movePiece = raiseAction .* Board.movePiece
+
+---------------
+-- Functions --
+---------------
+
