@@ -67,3 +67,11 @@ isAlly = extractParam . (extractParam $ raiseFunction Board.isAlly)
 isOpposing :: Color -> Board.Coord -> State Board.Board Bool
 isOpposing = extractParam . (extractParam $ raiseFunction Board.isOpposing)
 
+findInBoard :: (Tile -> Bool) -> State Board.Board (Maybe Board.Coord)
+findInBoard = raiseFunction . Board.findInBoard
+
+findAllInBoard :: (Tile -> Bool) -> State Board.Board [Board.Coord]
+findAllInBoard = raiseFunction . Board.findAllInBoard
+
+findKing :: Color -> State Board.Board Board.Coord
+findKing = extractParam $ raiseFunction Board.findKing
