@@ -1,14 +1,29 @@
 module Game.Chess.Internal.BoardState(
+    boardDo,
+
     nextTurn,
-    boardDo, getBoard,
-    colorAt, getTile, getTurn, isAlly
+    setTile, movePiece,
+
+    flagKingMoved, flagRookMoved,
+    flagPawnDoubled, clearPawnDoubled,
+    
+    getBoard, getTurn,
+
+    isEmpty, isOpposing, isAlly,
+
+    findInBoard, findAllInBoard, findKing,
+
+    getTile,
+    typeAt, colorAt,
+
+    hasKingMoved, hasRookMoved,
+    hasPawnDoubled
 ) where
 
 import Control.Monad.State.Lazy
 import Control.Composition
 import Control.Functor.HT (for)
 import Data.Tuple.HT
-import Game.Chess.Internal.DisplayConfig
 import qualified Game.Chess.Internal.Board as Bd
 import Game.Chess.Internal.Piece 
 
