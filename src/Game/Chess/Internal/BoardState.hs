@@ -86,3 +86,12 @@ colorAt = extractParam $ raiseFunction Board.colorAt'
 
 typeAt :: Board.Coord -> BoardState (Maybe PieceType)
 typeAt = extractParam $ raiseFunction Board.typeAt'
+
+hasKingMoved :: Color -> BoardState (Bool)
+hasKingMoved = extractParam $ raiseFunction Board.hasKingMoved
+
+hasRookMoved :: Color -> Int -> BoardState (Bool)
+hasRookMoved = extractParam . (extractParam $ raiseFunction Board.hasRookMoved)
+
+hasPawnDoubled :: Color -> Board.Coord -> BoardState (Bool)
+hasPawnDoubled = extractParam . (extractParam $ raiseFunction Board.hasPawnDoubled)
