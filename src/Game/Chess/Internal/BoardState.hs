@@ -80,3 +80,9 @@ findAllInBoard = raiseFunction . Board.findAllInBoard
 
 findKing :: Color -> BoardState Board.Coord
 findKing = extractParam $ raiseFunction Board.findKing
+
+colorAt :: Board.Coord -> BoardState (Maybe Color)
+colorAt = extractParam $ raiseFunction Board.colorAt'
+
+typeAt :: Board.Coord -> BoardState (Maybe PieceType)
+typeAt = extractParam $ raiseFunction Board.typeAt'
