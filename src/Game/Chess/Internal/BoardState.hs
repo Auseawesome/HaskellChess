@@ -4,11 +4,11 @@ module Game.Chess.Internal.BoardState(
 
 import Control.Monad.State.Lazy
 import Control.Composition
+import Control.Functor.HT (for)
 import Data.Tuple.HT
 import Game.Chess.Internal.DisplayConfig
 import qualified Game.Chess.Internal.Board as Board
 import Game.Chess.Internal.Piece 
-import Control.Functor.HT (for)
 
 -------------------
 -- State Helpers --
@@ -24,7 +24,7 @@ raiseFunction :: (Board.Board -> a) -> State Board.Board a
 raiseFunction = state . (dup .@ mapFst)
 
 extractParam :: Functor f => f (a -> b) -> a -> f b
-extractParam f = (for f . (&))
+extractParam = (&) .@ for
 
 -------------
 -- Actions --
