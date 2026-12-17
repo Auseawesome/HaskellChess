@@ -18,8 +18,7 @@ common warnings
 
 library
     import:           warnings
-    exposed-modules:  Control.TupleApplication,
-                      Data.Error,
+    exposed-modules:  Data.Error,
                       Data.Vector2,
                       Game.Chess
     other-modules:    Game.Chess.Internal.Board,
@@ -32,9 +31,10 @@ library
                       Game.Chess.Internal.PieceDisplay
     -- other-extensions:
     build-depends:
-        base ^>=4.20.1.0,
+        base ^>= 4.20.1.0,
         composition-prelude ^>= 3.0.1.0,
-        mtl ^>=2.3.2
+        mtl ^>= 2.3.2,
+        utility-ht ^>= 0.0.17.2
 
     hs-source-dirs:   src
     default-language: Haskell2010

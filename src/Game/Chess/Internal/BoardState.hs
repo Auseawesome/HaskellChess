@@ -4,7 +4,7 @@ module Game.Chess.Internal.BoardState(
 
 import Control.Monad.State.Lazy
 import Control.Composition
-import Control.TupleApplication 
+import Data.Tuple.HT
 import Game.Chess.Internal.DisplayConfig
 import qualified Game.Chess.Internal.Board as Board
 import Game.Chess.Internal.Piece 
@@ -16,7 +16,7 @@ raiseAction :: (Board.Board -> Board.Board) -> State Board.Board ()
 raiseAction = state . (withEmptyReturn . )
 
 raiseFunction :: (Board.Board -> a) -> State Board.Board a
-raiseFunction = state . (dup .@ applyLeft)
+raiseFunction = state . (dup .@ mapFst)
 
 nextTurn :: State Board.Board ()
 nextTurn = raiseAction Board.nextTurn
