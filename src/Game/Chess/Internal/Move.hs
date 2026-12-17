@@ -24,10 +24,12 @@ emptyRaycast v acc t | acc == t  = return True
                      | otherwise = do e <- State.isEmpty acc
                                       if' e (emptyRaycast v (acc + v) t) (return False)
 
-emptyRaycastList :: Board -> Coord -> Coord -> [Coord]
-emptyRaycastList b v acc | not $ onBoard acc   = []
-                         | not $ isEmpty b acc = []
-                         | otherwise           = acc : emptyRaycastList b v (acc + v)
+emptyRaycastList :: Coord -> Coord -> State Board [Coord]
+emptyRaycastList v acc | not $ onBoard acc = return []
+                       | otherwise         = do e <- State.isEmpty acc
+                                                if' e
+                                                    ((acc :) <$> emptyRaycastList v (acc + v))
+                                                    (return [])
 
 emptyRaycastPiece :: Board -> Coord -> Coord -> Tile
 emptyRaycastPiece b v acc | not $ onBoard acc   = Nothing
@@ -78,7 +80,7 @@ validBishopMoves :: MoveLister
 validBishopMoves b p = do vx <- [-1, 1]
                           vy <- [-1, 1]
                           let v = Vector2 vx vy
-                          emptyRaycastList b v (p + v)
+                          State.boardDo (emptyRaycastList v (p + v)) b
 
 validKnightMoves :: MoveLister
 validKnightMoves _ p = do ax <- [1 , 2]
@@ -92,7 +94,7 @@ validKnightMoves _ p = do ax <- [1 , 2]
 validRookMoves :: MoveLister
 validRookMoves b p = do s <- [-1, 1]
                         v <- [Vector2 0 s, Vector2 s 0]
-                        emptyRaycastList b v (p + v)
+                        State.boardDo (emptyRaycastList v (p + v)) b
 
 validQueenMoves :: MoveLister
 validQueenMoves b p = validBishopMoves b p ++ validRookMoves b p
