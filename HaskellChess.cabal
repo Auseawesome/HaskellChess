@@ -18,9 +18,10 @@ common warnings
 
 library
     import:           warnings
-    exposed-modules:  Game.Chess,
+    exposed-modules:  Control.TupleApplication,
                       Data.Error,
-                      Data.Vector2
+                      Data.Vector2,
+                      Game.Chess
     other-modules:    Game.Chess.Internal.Board,
                       Game.Chess.Internal.BoardDisplay,
                       Game.Chess.Internal.BoardState,
