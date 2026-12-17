@@ -23,9 +23,9 @@ module Game.Chess.Internal.BoardState(
 import Control.Monad.State.Lazy
 import Control.Composition
 import Control.Functor.HT (for)
-import Data.Tuple.HT
 import qualified Game.Chess.Internal.Board as Bd
 import Game.Chess.Internal.Piece 
+import Data.Bifunctor (first)
 
 -------------------
 -- State Helpers --
@@ -42,7 +42,7 @@ raiseAction :: (Board -> Board) -> BoardState ()
 raiseAction = state . (withEmptyReturn . )
 
 raiseFunction :: (Board -> a) -> BoardState a
-raiseFunction = state . (dup .@ mapFst)
+raiseFunction = state . (dup .@ first)
 
 extractParam :: Functor f => f (a -> b) -> a -> f b
 extractParam = (&) .@ for
