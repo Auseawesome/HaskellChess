@@ -8,6 +8,7 @@ import Data.Tuple.HT
 import Game.Chess.Internal.DisplayConfig
 import qualified Game.Chess.Internal.Board as Board
 import Game.Chess.Internal.Piece 
+import Control.Functor.HT (for)
 
 -------------------
 -- State Helpers --
@@ -21,6 +22,9 @@ raiseAction = state . (withEmptyReturn . )
 
 raiseFunction :: (Board.Board -> a) -> State Board.Board a
 raiseFunction = state . (dup .@ mapFst)
+
+extractParam :: Functor f => f (a -> b) -> a -> f b
+extractParam f = (for f . (&))
 
 -------------
 -- Actions --
@@ -56,4 +60,10 @@ getTile = raiseFunction . flip Board.getTile
 
 isEmpty :: Board.Coord -> State Board.Board Bool
 isEmpty = raiseFunction . flip Board.isEmpty
+
+isAlly :: Color -> Board.Coord -> State Board.Board Bool
+isAlly = extractParam . raiseFunction . flip Board.isAlly
+
+isOpposing :: Color -> Board.Coord -> State Board.Board Bool
+isOpposing = extractParam . raiseFunction . flip Board.isOpposing
 
