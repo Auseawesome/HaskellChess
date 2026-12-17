@@ -12,15 +12,17 @@ import Game.Chess.Internal.ChessUtils
 import Game.Chess.Internal.Piece
 import Data.Vector2
 import Game.Chess.Internal.Board
+import qualified Game.Chess.Internal.BoardState as State
+import Control.Monad.State
 
 type MovePredicate = Board -> Coord -> Coord -> Bool
 
 type MoveLister = Board -> Coord -> [Coord]
 
-emptyRaycast :: Board -> Coord -> Coord -> Coord -> Bool
-emptyRaycast b v acc t | acc == t            = True
-                       | not $ isEmpty b acc = False
-                       | otherwise           = emptyRaycast b v (acc + v) t
+emptyRaycast :: Coord -> Coord -> Coord -> State Board Bool
+emptyRaycast v acc t | acc == t  = return True
+                     | otherwise = do e <- State.isEmpty acc
+                                      if' e (emptyRaycast v (acc + v) t) (return False)
 
 emptyRaycastList :: Board -> Coord -> Coord -> [Coord]
 emptyRaycastList b v acc | not $ onBoard acc   = []
@@ -108,7 +110,7 @@ isValidCastle b p1 p2 | dy /= 0                   = False
                             rookSide      = if' (dx < 0) 0 8
                             rookPos       = p1 {xPos = rookSide}
                             v             = Vector2 (signum dx) 0
-                            empty         = emptyRaycast b v (p1 + v) rookPos
+                            empty         = State.boardDo (emptyRaycast v (p1 + v) rookPos) b
 
 validNormalKingMoves :: MoveLister
 validNormalKingMoves b p = do dx <- [-1, 0, 1]
